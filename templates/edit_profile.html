@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="profile">
+
+    <h1>Edit Profile</h1>
+
+    <br>
+
+    {% if profile.profile_picture %}
+        <img src="{{ profile.profile_picture.url }}" class="profile-img">
+    {% else %}
+        <img src="{% static 'images/boy.png' %}" class="profile-img">
+    {% endif %}
+
+    <br><br>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label><b>Bio</b></label>
+
+        <br><br>
+
+        {{ form.bio }}
+
+        <br><br>
+
+        <label><b>Upload Profile Picture</b></label>
+
+        <br><br>
+
+        {{ form.profile_picture }}
+
+        <br><br>
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'profile' %}">
+        <button>
+            Back to Profile
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}

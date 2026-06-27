@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            Welcome to
+            <span>Mini Social Media</span>
+        </h1>
+
+        <p>
+            Share your thoughts, connect with friends,
+            upload photos and enjoy your own social world.
+        </p>
+
+        <br>
+
+        <a href="{% url 'create_post' %}">
+            <button>Create Your First Post</button>
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="{% static 'images/social.png' %}" width="400">
+
+    </div>
+
+</div>
+
+
+{% for post in posts %}
+
+<div class="post-card">
+
+    <div class="post-user">
+
+        <img src="{% static 'images/boy.png' %}">
+
+        <div>
+
+            <h3>{{ post.user.username }}</h3>
+
+            <small>{{ post.created_at }}</small>
+
+        </div>
+
+    </div>
+
+    <p>
+
+        {{ post.content }}
+
+    </p>
+
+    {% if post.image %}
+
+        <img
+        src="{{ post.image.url }}"
+        class="post-image">
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'like_post' post.id %}">
+        <button class="like-btn">
+            ❤️ Like ({{ post.like_set.count }})
+        </button>
+    </a>
+
+    <hr>
+
+    <form
+    method="POST"
+    action="{% url 'add_comment' post.id %}">
+
+        {% csrf_token %}
+
+        <input
+
+        type="text"
+
+        name="comment"
+
+        class="comment-box"
+
+        placeholder="Write your comment..."
+
+        required>
+
+        <br><br>
+
+        <button>
+
+            Comment
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <h4>Comments</h4>
+
+    {% for comment in post.comment_set.all %}
+
+        <p>
+
+            <strong>
+
+                {{ comment.user.username }}
+
+            </strong>
+
+            :
+
+            {{ comment.comment }}
+
+        </p>
+
+    {% empty %}
+
+        <p>No comments yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% empty %}
+
+<div class="post-card">
+
+<h2>No Posts Available</h2>
+
+<p>
+
+Create your first post and start sharing!
+
+</p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

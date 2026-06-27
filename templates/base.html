@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mini Social Media</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+
+<i class="fa-solid fa-comments"></i>
+
+Mini Social Media
+
+</div>
+
+<div class="search">
+
+<input type="text" placeholder="Search people, posts...">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+</div>
+
+<div class="menu">
+
+<a href="{% url 'home' %}">
+<i class="fa-solid fa-house"></i>
+Home
+</a>
+
+<a href="#">
+<i class="fa-solid fa-user-group"></i>
+People
+</a>
+
+<a href="{% url 'profile' %}">
+<i class="fa-solid fa-user"></i>
+Profile
+</a>
+
+<a href="{% url 'create_post' %}">
+<i class="fa-solid fa-plus"></i>
+Create Post
+</a>
+
+<a href="{% url 'logout' %}">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

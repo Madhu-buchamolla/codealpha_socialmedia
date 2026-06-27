@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="profile">
+
+    {% if profile.profile_picture %}
+    <img src="{{ profile.profile_picture.url }}" class="profile-img">
+{% else %}
+    <img src="{% static 'images/boy.png' %}" class="profile-img">
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'edit_profile' %}">
+    <button>Upload Profile Picture</button>
+</a>
+
+    <h2>{{ request.user.Madhu }}</h2>
+
+    <p>CSE Student</p>
+
+    <br>
+
+    <div class="stats">
+
+        <div>
+
+            <h3>{{ request.user.post_set.count }}</h3>
+
+            <p>Posts</p>
+
+        </div>
+
+        <div>
+
+            <h3>{{ request.user.followers.count }}</h3>
+
+            <p>Followers</p>
+
+        </div>
+
+        <div>
+
+            <h3>{{ request.user.following.count }}</h3>
+
+            <p>Following</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
